@@ -1,14 +1,12 @@
-import React from "react";
 import Background from "../images/yoga6.jpg";
-import Button from "../components/Button";
 const Contact = () => {
   return (
-    <div className="container bg-[#F3F8FB] pt-[15%]">
-      <div className="min-h-screen w-[80%] m-auto relative">
-        <img src={Background} alt="" />
-        <div className="flex justify-center w-[90%] m-auto bg-white absolute h-[40%] bottom-0 left-[5%]">
-          <form className="flex justify-between w-[80%] items-center text-center ">
-            <div className="info flex flex-col ">
+    <div className="bg-[#F3F8FB] px-4 py-12 sm:px-[10%]">
+      <div className="mx-auto max-w-screen-xl">
+        <img className="w-full" src={Background} alt="" />
+        <div className="relative mx-auto bg-white p-5 sm:-mt-20 sm:w-[90%] sm:p-10">
+          <form className="grid items-center gap-8 lg:grid-cols-2">
+            <div className="info flex min-w-0 flex-col ">
               <input
                 type="text"
                 className="p-4 outline-none text-xl text-left w-[100%]"
@@ -25,13 +23,13 @@ const Contact = () => {
                 SEND
               </button>
             </div>
-            <div className="info flex flex-col items-start">
-              <h1 className="text-6xl text-blue-500 mb-5">
+            <div className="info flex min-w-0 flex-col items-start">
+              <h1 className="text-3xl xl:text-5xl text-blue-500 mb-5">
                 Are you Interested ?
               </h1>
-              <h1 className="text-6xl text-blue-500 mb-5">Contact Us</h1>
+              <h1 className="text-3xl xl:text-5xl text-blue-500 mb-5">Contact Us</h1>
               <h5 className="text-xl mb-5">Email us at or call this number</h5>
-              <p className="text-2xl text-blue-500">+(123)456-78-90</p>
+              <p className="text-xl sm:text-2xl text-blue-500">+(123)456-78-90</p>
             </div>
           </form>
         </div>
