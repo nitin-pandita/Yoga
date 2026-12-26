@@ -1,16 +1,40 @@
-import React from "react";
+import { useRef, useState } from "react";
 import Logo from "../images/logo.png";
 import "@fortawesome/fontawesome-free/css/all.css";
 const Nav = () => {
+    const [open, setOpen] = useState(false);
+    const toggle = useRef(null);
+
+    function closeOnEscape(event) {
+        if (open && event.key === "Escape") {
+            setOpen(false);
+            toggle.current.focus();
+        }
+    }
+
     return (
-        <nav className="flex justify-around mx-auto container  items-center bg-[#F4F9FC] h-[15vh] sm:flex-wrap lg:h-[50%] sm:justify-center ">
-            <div className="flex items-center ">
-                <a href="#">
-                    <img src={Logo} alt="logo" />
-                </a>
-            </div>
-            <ul className="flex space-x-7 justify-center text-center items-center p-5 sm:w-[80%]">
-                <li className="first:ml-12 hover:bg-[#2563EB] hover:text-white p-3 rounded-lg">
+        <nav
+            className="flex flex-wrap items-center justify-between gap-4 bg-[#F4F9FC] px-5 py-4 xl:flex-nowrap"
+            onKeyDown={closeOnEscape}
+        >
+            <a href="#" className="max-w-[50%]">
+                <img src={Logo} alt="logo" />
+            </a>
+            <button
+                type="button"
+                className="rounded border border-blue-500 px-4 py-3 text-blue-600 xl:hidden"
+                ref={toggle}
+                aria-expanded={open}
+                aria-controls="navigation"
+                onClick={() => setOpen(!open)}
+            >
+                Menu
+            </button>
+            <ul
+                id="navigation"
+                className={`${open ? "flex" : "hidden"} w-full flex-col items-center justify-center gap-2 text-center xl:flex xl:w-auto xl:flex-row`}
+            >
+                <li className="hover:bg-[#2563EB] hover:text-white p-3 rounded-lg">
                     <a href="" className="text-xl">
                         Courses and Programs
                     </a>
@@ -35,7 +59,7 @@ const Nav = () => {
                         Contact
                     </a>
                 </li>
-                <div className="icons p-5 flex">
+                <li className="icons flex py-3">
                     <a
                         href=""
                         className="rounded-full border-2 p-3 transition-all hover:ease-in duration-500
@@ -57,11 +81,12 @@ const Nav = () => {
                     >
                         <i className="fab fa-instagram"></i>
                     </a>
-                </div>
-
-                <button className="p-3 border-2 border-blue-500 text-blue-600 hover:bg-blue-500 transition hover:text-white duration-500">
-                    Get started now <i class="fa-solid fa-arrow-right"></i>
-                </button>
+                </li>
+                <li>
+                    <button className="p-3 border-2 border-blue-500 text-blue-600 hover:bg-blue-500 transition hover:text-white duration-500">
+                        Get started now <i className="fa-solid fa-arrow-right"></i>
+                    </button>
+                </li>
             </ul>
         </nav>
     );

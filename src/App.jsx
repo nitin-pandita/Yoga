@@ -1,8 +1,7 @@
-import React from "react";
 import { Nav, Description, MemberShip, Courses, Contact } from "./sections";
 const App = () => {
   return (
-    <div>
+    <div className="mx-auto max-w-screen-2xl">
       <div className="nav">
         <Nav />
       </div>
